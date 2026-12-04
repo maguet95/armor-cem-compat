@@ -39,6 +39,11 @@ public class HumanoidArmorLayerMixin {
             // hay que pedirle a EMF su propio estado a partir del vanilla.
             EMFEntityRenderState emfState = EMFEntityRenderState.from(state);
             if (emfState != null) {
+                // EMF guarda la variante de cada entidad y solo la re-evalúa cuando caduca
+                // (modelUpdateFrequency, «Average» por defecto): al cambiarse de armadura se
+                // veía un instante el modelo anterior. Solo en las capas de armadura, se borra
+                // ese recuerdo para que la regla armor_item se evalúe en este mismo frame.
+                if (emfState.uuid() != null) emfRoot.entitySuffixMap.remove(emfState.uuid());
                 emfRoot.doVariantCheck(emfState);
             }
         } catch (Throwable ignored) {

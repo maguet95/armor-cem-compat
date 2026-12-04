@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.2 — 2026-12-04
+
+**Sin el instante roto al cambiarse de armadura.**
+
+- EMF guarda la variante de modelo de cada entidad y solo la vuelve a mirar cuando caduca
+  (`modelUpdateFrequency`, «Average» por defecto). Con ese ajuste se veía un instante el modelo
+  anterior (roto) al ponerse una pieza. Ahora, solo en las capas de armadura, se borra ese
+  recuerdo antes de evaluar, y la regla `armor_item` manda en el mismo frame. Ya no hace falta
+  poner EMF/ETF en «Instant».
+
 ## 1.1.1 — 2026-12-04
 
 **Los élitros con armadura vuelven a verse bien.**
