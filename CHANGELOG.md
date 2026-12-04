@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 — 2026-12-04
+
+**Los élitros con armadura vuelven a verse bien.**
+
+- Las 12 reglas de pecho ya no tratan los élitros como armadura de mod. Con **Armored Elytra**
+  (`minecraft:elytra` con el peto fusionado) o **Netherite Plated Elytra**
+  (`netherite_plated_elytra:*`) se queda el modelo 3D del pack, como sin este mod. Antes se les
+  ponía la forma vanilla con la textura 3D y la armadura salía rota.
+
 ## 1.1.0 — 2026-09-04
 
 **El pack de armadura ya no hay que modificarlo.**
