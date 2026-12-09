@@ -78,3 +78,20 @@ Enmanuel diseñó una **M** como logo del holding, en la época de AMI Global. N
 **Cuando aparezca:** se puede convertir a pixel art en el mismo estilo que el icono del mod,
 conservando su forma y colores reales. Mientras tanto se usa una de las variantes generadas en
 `Escritorio/CAPTURAS-modrinth/iconos-propuesta/` (oro, diamante o esmeralda).
+
+## 6. Idea (Enmanuel, 9-dic-2026): que el mod quite también los CHOQUES DE DIBUJADO de la armadura
+
+Al ponerse armaduras de packs 3D o de mods, a veces dos caras quedan en el mismo plano y **parpadean** (z-fighting):
+la armadura contra la piel, o dos piezas de la armadura entre sí. Enmanuel quiere que, de una u otra manera, con
+**solo este mod** se solucionen esos choques en cualquier armadura que se ponga.
+
+**Ya existe la herramienta que los encuentra y los arregla**, hecha y probada en el mod Auriel:
+`auriel/herramientas/choques.py` (repo maguet95/auriel). Lee modelos de ítem/bloque (.json), Blockbench (.bbmodel)
+y GeckoLib (.geo.json); detecta caras en el mismo plano, mirando al mismo lado y encimadas (también tapas de piezas
+giradas sobre el mismo eje, y tiene en cuenta los huesos girados); y las arregla metiendo 0,015 px hacia dentro la cara
+de la pieza más gruesa. En Auriel dejó todo el mod en 0 choques (había más de 9.000).
+
+**Para hacerlo aquí** (cuando se trabaje este mod; no está empezado):
+- Portar la misma lógica a Java y aplicarla al cargar cada `.jem` (los modelos CEM): EMF ya nos da las cajas.
+- Armadura contra el cuerpo: empujar un pelito hacia fuera las caras que coinciden con las del jugador.
+- Primero medir: correr el detector sobre los `.jem` de Just 3D Armors y otros packs para ver cuántos choques traen.
