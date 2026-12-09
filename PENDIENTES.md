@@ -89,7 +89,7 @@ la armadura contra la piel, o dos piezas de la armadura entre sí. Enmanuel quie
 `auriel/herramientas/choques.py` (repo maguet95/auriel). Lee modelos de ítem/bloque (.json), Blockbench (.bbmodel)
 y GeckoLib (.geo.json); detecta caras en el mismo plano, mirando al mismo lado y encimadas (también tapas de piezas
 giradas sobre el mismo eje, y tiene en cuenta los huesos girados); y las arregla metiendo 0,015 px hacia dentro la cara
-de la pieza más gruesa. En Auriel dejó todo el mod en 0 choques (había más de 9.000).
+de la pieza más gruesa. En Auriel dejó todo el mod en 0 choques (había miles, repartidos en más de 50 modelos).
 
 **Para hacerlo aquí** (cuando se trabaje este mod; no está empezado):
 - Portar la misma lógica a Java y aplicarla al cargar cada `.jem` (los modelos CEM): EMF ya nos da las cajas.
