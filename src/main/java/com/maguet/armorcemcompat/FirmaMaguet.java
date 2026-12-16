@@ -25,8 +25,8 @@ public final class FirmaMaguet {
 
     /** La firma (cámbiese aquí y en todos los mods a la vez). */
     static final String FIRMA = "Maguet";
-    /** Degradado de la firma: de oro a violeta. */
-    private static final int[] DEGRADADO = {0xFFD36B, 0xF5A86B, 0xE88AB0, 0xC48AF0, 0x9F8AFF};
+    /** Degradado de la firma: oro metálico (claro, oro, bronce y vuelve a brillar), una sola familia de color (16-dic). */
+    private static final int[] DEGRADADO = {0xFFF0B8, 0xFFD36B, 0xE8B04A, 0xC98A2E, 0xF2C766};
     private static final String SENAL = "maguet.firma.dada";
 
     public static void registrar() {
