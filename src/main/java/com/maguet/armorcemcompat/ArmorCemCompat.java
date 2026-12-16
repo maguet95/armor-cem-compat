@@ -30,6 +30,7 @@ public class ArmorCemCompat implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        FirmaMaguet.registrar(); // la firma del ecosistema Maguet (una línea por todos los mods)
         registrarPropiedad();
         registrarPackIntegrado();
     }
