@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.3 — 2026-12-25
+
+**Los élitros con un peto de mod (Advanced Netherite…) dejan de verse rotos.**
+
+- Con **Armored Elytra**, unos élitros con peto fusionado siguen siendo `minecraft:elytra`, así que desde la
+  1.1.1 se les dejaba siempre el modelo 3D del pack. Con un peto de mod eso ponía su textura 64×32 sobre el
+  modelo 64×64: brazos y pecho descuadrados. Ahora `armor_item` mira el peto que llevan dentro: si es de
+  Minecraft, 3D del pack; si es de un mod, su forma normal. Sirve para cualquier mod de armaduras.
+
 ## 1.1.2 — 2026-12-04
 
 **Sin el instante roto al cambiarse de armadura.**

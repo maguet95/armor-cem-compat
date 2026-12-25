@@ -1,9 +1,12 @@
 package com.maguet.armorcemcompat;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import traben.entity_texture_features.features.property_reading.properties.RandomProperty;
 import traben.entity_texture_features.features.state.ETFEntityRenderState;
 import traben.entity_texture_features.utils.ETFEntity;
@@ -131,8 +134,32 @@ public class ArmorItemProperty extends RandomProperty {
     private static boolean matches(LivingEntity living, Rule rule) {
         ItemStack stack = living.getItemBySlot(rule.slot());
         if (stack.isEmpty()) return false;
-        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());   // var: evita depender del paquete de ResourceLocation
-        return id != null && rule.pattern().matcher(id.toString()).matches();
+        return rule.pattern().matcher(drawnId(stack)).matches();
+    }
+
+    /** Donde Armored Elytra guarda el peto fusionado (y, en las versiones viejas, dentro de bundle_contents). */
+    private static final String ARMORED_ELYTRA_CHESTPLATE = "armored_elytra:chestplate";
+
+    /**
+     * El id de la pieza que de verdad se dibuja. Unos élitros con peto fusionado (Armored Elytra) siguen siendo
+     * «minecraft:elytra», pero lo que se ve en la capa de armadura es el peto que llevan dentro: si es de un mod
+     * (Advanced Netherite…) su textura es 64×32 y no puede ir sobre el modelo 3D del pack.
+     */
+    private static String drawnId(ItemStack stack) {
+        if (stack.is(Items.ELYTRA)) {
+            var bundle = stack.get(DataComponents.BUNDLE_CONTENTS);
+            if (bundle != null) {
+                for (ItemStack inner : bundle.items()) {
+                    if (inner.is(ItemTags.CHEST_ARMOR)) return BuiltInRegistries.ITEM.getKey(inner.getItem()).toString();
+                }
+            }
+            var data = stack.get(DataComponents.CUSTOM_DATA);
+            if (data != null && !data.isEmpty()) {
+                var id = data.copyTag().getCompound(ARMORED_ELYTRA_CHESTPLATE).flatMap(t -> t.getString("id"));
+                if (id.isPresent()) return id.get();
+            }
+        }
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
     @Override
