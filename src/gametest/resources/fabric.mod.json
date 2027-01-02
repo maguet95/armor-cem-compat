@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "armorcemcompat-pruebas",
+  "version": "1.0.0",
+  "name": "Armor CEM Compat — pruebas",
+  "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["com.maguet.armorcemcompat.pruebas.CapturasAdornos"] },
+  "depends": { "armorcemcompat": "*" }
+}

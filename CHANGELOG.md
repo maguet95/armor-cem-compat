@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.4 — sin publicar
+
+**Los adornos (armor trims) sobre armadura de mods dejan de verse rotos.**
+
+- Los packs de armadura 3D cambian también las texturas de los adornos por otras de 64×64 con su propio reparto. La
+  armadura de un mod usa el molde normal (64×32), así que el adorno caía descuadrado y con trozos sueltos junto a las
+  mangas. Ahora el adorno siempre usa el mismo molde que la armadura sobre la que va: si el del pack no encaja, se toma
+  el del juego (o el del siguiente pack que encaje), con los colores de su material. Vale para cualquier mod de
+  armaduras, para jugadores, mobs y soportes, y la armadura de Minecraft conserva el 3D del pack.
+- Prueba automática en el juego (`./gradlew runClientGameTest`): los 18 adornos × 11 materiales × 2 capas, y capturas
+  comparadas con el juego sin pack.
+
 ## 1.1.3 — 2026-12-25
 
 **Los élitros con un peto de mod (Advanced Netherite…) dejan de verse rotos.**

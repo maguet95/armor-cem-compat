@@ -26,13 +26,14 @@ import traben.entity_texture_features.features.property_reading.properties.Rando
 public class ArmorCemCompat implements ClientModInitializer {
 
     public static final String MOD_ID = "armorcemcompat";
-    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
     public void onInitializeClient() {
         FirmaMaguet.registrar(); // la firma del ecosistema Maguet (una línea por todos los mods)
         registrarPropiedad();
         registrarPackIntegrado();
+        AdornosCompat.registrar();
     }
 
     /** Añade `armor_item` al motor de reglas de ETF. */

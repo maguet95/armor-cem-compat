@@ -15,6 +15,22 @@ dependencies {
 	// ETF y EMF solo para compilar: en runtime los aporta el modpack.
 	modCompileOnly files('libs/entity_texture_features-7.2.1-1.21.11-fabric.jar')
 	modCompileOnly files('libs/entity_model_features-3.3.5-1.21.11-fabric.jar')
+
+	// Prueba visual (./gradlew runClientGameTest): los mismos EMF, ETF y mod de armaduras que Living, en libs/prueba/.
+	if (file('libs/prueba').exists()) {
+		modLocalRuntime fileTree('libs/prueba') { include '*.jar' }
+	}
+}
+
+// Capturas automáticas en el juego: src/gametest. Necesita el pack 3D en libs/prueba/Just3dArmors.zip (no es nuestro: no se sube).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "armorcemcompat-pruebas"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 processResources {
@@ -25,8 +41,19 @@ processResources {
 	}
 }
 
+tasks.named('runClientGameTest') {
+	jvmArgs '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
+	doFirst {
+		copy {
+			from 'libs/prueba/Just3dArmors.zip'
+			into layout.buildDirectory.dir('run/clientGameTest/resourcepacks')
+		}
+	}
+}
+
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
+	it.options.encoding = 'UTF-8'
 }
 
 java {
